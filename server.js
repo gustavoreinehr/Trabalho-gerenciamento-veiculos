@@ -9,7 +9,6 @@ let veiculos = [
   { id: 2, marca: 'Honda', modelo: 'Civic', ano: 2023, cor: 'Preto', preco: 135000 },
   { id: 3, marca: 'Volkswagen', modelo: 'Golf', ano: 2021, cor: 'Branco', preco: 110000 }
 ];
-let nextId = 4;
 
 app.get('/veiculos', (req, res) => {
   res.json(veiculos);
@@ -34,15 +33,15 @@ app.post('/veiculos', (req, res) => {
   }
 
   if (typeof marca !== 'string' || typeof modelo !== 'string' || typeof cor !== 'string') {
-    return res.status(400).json({ erro: 'Os campos marca, modelo e cor devem ser strings.' });
+    return res.status(400).json({ erro: 'Os campos marca, modelo e cor devem ser strings' });
   }
 
   if (typeof ano !== 'number' || typeof preco !== 'number') {
-    return res.status(400).json({ erro: 'Os campos ano e preco devem ser números.' });
+    return res.status(400).json({ erro: 'Os campos ano e preco devem ser números' });
   }
 
   const novoVeiculo = {
-    id: nextId++,
+    id: veiculos.length > 0 ? Math.max(...veiculos.map(v => v.id)) + 1 : 1,
     marca,
     modelo,
     ano,
